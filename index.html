@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenDoc - Demo Interactiva</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .fade-in { animation: fadeIn 0.5s ease-in; }
+    .slide-up { animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .pulse-soft { animation: pulseSoft 2s infinite; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    .browser-mockup {
+      border-radius: 12px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+      background: white;
+    }
+    .browser-header {
+      background: #f3f4f6;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .browser-dots { display: flex; gap: 6px; }
+    .browser-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot-red { background: #ff5f56; }
+    .dot-yellow { background: #ffbd2e; }
+    .dot-green { background: #27c93f; }
+    .browser-url {
+      background: white;
+      border-radius: 6px;
+      padding: 4px 12px;
+      margin-left: 20px;
+      font-size: 12px;
+      color: #6b7280;
+      flex-grow: 1;
+      max-width: 400px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen text-gray-800">
+
+  <div id="app" class="max-w-5xl mx-auto p-4 md:p-8">
+
+    <!-- PANTALLA 1: LANDING PAGE DEL PRODUCTO -->
+    <div id="step-1" class="fade-in">
+      <header class="text-center mb-16 pt-12">
+        <div class="inline-flex items-center justify-center p-3 bg-blue-100 rounded-full mb-6">
+          <i data-lucide="stethoscope" class="w-8 h-8 text-blue-600"></i>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 tracking-tight">
+          Tu Consultorio Digital en Segundos
+        </h1>
+        <p class="text-xl text-gray-500 max-w-2xl mx-auto mb-8">
+          Conecta tu Instagram profesional. Nuestra IA extrae tu experiencia y crea tu página web oficial con un asistente virtual para agendar pacientes 24/7. Cero fricción.
+        </p>
+
+        <button onclick="startConnection()" class="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-medium text-white bg-gradient-to-r from-purple-600 to-pink-500 rounded-full overflow-hidden shadow-lg transition-transform hover:scale-105">
+          <span class="absolute w-0 h-0 transition-all duration-500 ease-out bg-white rounded-full group-hover:w-56 group-hover:h-56 opacity-10"></span>
+          <i data-lucide="instagram" class="w-6 h-6 mr-3"></i>
+          <span class="relative">Conectar con Instagram</span>
+        </button>
+        <p class="text-sm text-gray-400 mt-4">
+          <i data-lucide="shield-check" class="w-4 h-4 inline mr-1"></i>Conexión oficial y segura vía Meta API
+        </p>
+      </header>
+
+      <div class="grid md:grid-cols-3 gap-8 mt-12 slide-up">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+          <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="wand-2" class="w-6 h-6 text-pink-600"></i>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Web Automática</h3>
+          <p class="text-gray-500 text-sm">Convertimos tus posts y biografía en un sitio web profesional sin escribir una línea de código.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+          <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="bot" class="w-6 h-6 text-blue-600"></i>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Asistente Clínico IA</h3>
+          <p class="text-gray-500 text-sm">Un "cerebro" que atiende dudas de pacientes, hace triage previo y agenda citas en tu calendario.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+          <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="calendar-check" class="w-6 h-6 text-green-600"></i>
+          </div>
+          <h3 class="text-lg font-bold mb-2">Agenda Llenada</h3>
+          <p class="text-gray-500 text-sm">Reduce el abandono de pacientes. El asistente concreta la cita mientras tú estás en consulta.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANTALLA 2: SIMULACIÓN DE PROCESAMIENTO IA -->
+    <div id="step-2" class="hidden flex-col items-center justify-center min-h-[60vh] text-center fade-in">
+      <div class="relative w-24 h-24 mb-8">
+        <div class="absolute inset-0 border-4 border-blue-200 rounded-full"></div>
+        <div class="absolute inset-0 border-4 border-blue-600 rounded-full border-t-transparent animate-spin"></div>
+        <i data-lucide="brain-circuit" class="w-10 h-10 text-blue-600 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></i>
+      </div>
+      <h2 class="text-2xl font-bold mb-2" id="loading-title">Analizando tu perfil...</h2>
+      <p class="text-gray-500 mb-8" id="loading-subtitle">Conectando de forma segura con Meta</p>
+
+      <div class="w-full max-w-md bg-gray-200 rounded-full h-2 mb-4">
+        <div id="progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <div class="text-sm text-gray-400 font-mono space-y-2 mt-4 text-left w-full max-w-md bg-gray-900 p-4 rounded-lg shadow-inner overflow-hidden h-32">
+        <div id="log-1" class="hidden text-green-400">> Token de acceso obtenido vía OAuth 2.0</div>
+        <div id="log-2" class="hidden text-blue-400">> Extrayendo biografía y especialidad...</div>
+        <div id="log-3" class="hidden text-purple-400">> Analizando posts para definir tono de comunicación...</div>
+        <div id="log-4" class="hidden text-yellow-400">> Entrenando al Asistente Clínico (Triage)...</div>
+        <div id="log-5" class="hidden text-green-500 font-bold">> ¡Sitio web y cerebro listos!</div>
+      </div>
+    </div>
+
+    <!-- PANTALLA 3: EL RESULTADO (EL SITIO WEB DEL DOCTOR) -->
+    <div id="step-3" class="hidden fade-in">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">¡Magia! Tu sitio está listo ✨</h2>
+        <p class="text-gray-600">Así es como tus pacientes verán tu nueva clínica digital.</p>
+        <button onclick="resetDemo()" class="mt-4 text-sm text-blue-600 hover:underline">← Volver a empezar</button>
+      </div>
+
+      <div class="browser-mockup slide-up max-w-4xl mx-auto relative">
+        <div class="browser-header">
+          <div class="browser-dots">
+            <div class="browser-dot dot-red"></div>
+            <div class="browser-dot dot-yellow"></div>
+            <div class="browser-dot dot-green"></div>
+          </div>
+          <div class="browser-url flex items-center justify-center">
+            <i data-lucide="lock" class="w-3 h-3 mr-2 text-green-600"></i>
+            dr-alejandro-lopez.opendoc.com
+          </div>
+        </div>
+
+        <div class="bg-white min-h-[500px] flex flex-col md:flex-row">
+          <!-- Sección Izquierda: Perfil -->
+          <div class="md:w-1/2 p-8 md:p-12 border-r border-gray-100 flex flex-col justify-center">
+            <img src="https://images.unsplash.com/photo-1612349317150-e410f624c427?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
+                 alt="Dr. Alejandro"
+                 class="w-32 h-32 rounded-full object-cover mb-6 border-4 border-blue-50 shadow-md">
+            <h3 class="text-2xl font-bold text-gray-900">Dr. Alejandro López</h3>
+            <p class="text-blue-600 font-medium mb-4">Cardiología Intervencionista</p>
+            <p class="text-gray-600 text-sm mb-6 leading-relaxed">
+              Especialista certificado. Mi enfoque es la prevención y tratamiento de enfermedades del corazón con tecnología de mínima invasión. Cuidando tu ritmo de vida.
+            </p>
+            <div class="space-y-3">
+              <div class="flex items-center text-sm text-gray-600">
+                <i data-lucide="map-pin" class="w-4 h-4 mr-3 text-gray-400"></i>
+                Hospital Ángeles, Consultorio 402
+              </div>
+              <div class="flex items-center text-sm text-gray-600">
+                <i data-lucide="award" class="w-4 h-4 mr-3 text-gray-400"></i>
+                Certificado por el Consejo Mexicano de Cardiología
+              </div>
+            </div>
+          </div>
+
+          <!-- Sección Derecha: Chat / Asistente -->
+          <div class="md:w-1/2 bg-gray-50 p-6 flex flex-col">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 flex-grow flex flex-col overflow-hidden">
+              <div class="bg-blue-600 text-white p-4 flex items-center">
+                <i data-lucide="bot" class="w-6 h-6 mr-3"></i>
+                <div>
+                  <h4 class="font-semibold text-sm">Asistente del Dr. Alejandro</h4>
+                  <p class="text-xs text-blue-200">En línea • Respuestas rápidas</p>
+                </div>
+              </div>
+
+              <div class="p-4 flex-grow space-y-4 overflow-y-auto bg-gray-50/50">
+                <div class="flex items-start">
+                  <div class="bg-gray-200 rounded-full p-2 mr-2">
+                    <i data-lucide="bot" class="w-4 h-4 text-gray-600"></i>
+                  </div>
+                  <div class="bg-white border border-gray-200 p-3 rounded-2xl rounded-tl-none text-sm text-gray-700 shadow-sm max-w-[85%]">
+                    Hola, soy el asistente clínico virtual del Dr. Alejandro López. ¿En qué te puedo ayudar hoy?
+                  </div>
+                </div>
+
+                <div id="user-msg-1" class="flex items-end justify-end hidden opacity-0 transition-opacity duration-500">
+                  <div class="bg-blue-600 text-white p-3 rounded-2xl rounded-tr-none text-sm shadow-sm max-w-[85%]">
+                    Quisiera agendar una consulta de primera vez. He sentido taquicardia.
+                  </div>
+                </div>
+
+                <div id="ai-msg-1" class="flex items-start hidden opacity-0 transition-opacity duration-500">
+                  <div class="bg-gray-200 rounded-full p-2 mr-2">
+                    <i data-lucide="bot" class="w-4 h-4 text-gray-600"></i>
+                  </div>
+                  <div class="bg-white border border-gray-200 p-3 rounded-2xl rounded-tl-none text-sm text-gray-700 shadow-sm max-w-[85%]">
+                    Entiendo. Tomaré algunos datos previos para que el Doctor esté preparado. ¿Hace cuánto tiempo comenzaste con la taquicardia?
+                    <br><br>
+                    <button class="w-full mt-2 bg-blue-50 text-blue-600 border border-blue-200 py-1.5 rounded-lg text-xs font-medium hover:bg-blue-100">
+                      Responder Interrogatorio Rápido
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-3 bg-white border-t border-gray-100 flex items-center">
+                <input type="text" placeholder="Escribe tu mensaje..." class="flex-grow bg-gray-100 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" disabled>
+                <button class="ml-2 bg-blue-600 text-white p-2 rounded-full cursor-not-allowed opacity-50">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-4xl mx-auto mt-8 bg-yellow-50 border border-yellow-200 rounded-lg p-4 flex items-start slide-up">
+        <i data-lucide="lightbulb" class="w-6 h-6 text-yellow-600 mr-3 flex-shrink-0 mt-1"></i>
+        <div class="text-sm text-yellow-800">
+          <strong>¿Qué acaba de pasar?</strong> El sistema usó la conexión de Instagram para llenar el perfil de la izquierda. A la derecha, el "Cerebro" (LLM) ya está configurado con las reglas del doctor para hacer un Triage inicial (interrogatorio) antes de permitir que el paciente agende en el calendario. Todo sin que el doctor programara nada.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    });
+
+    function startConnection() {
+      document.getElementById('step-1').classList.add('hidden');
+      document.getElementById('step-2').classList.remove('hidden');
+      document.getElementById('step-2').classList.add('flex');
+      simulateProcessing();
+    }
+
+    function simulateProcessing() {
+      const progress = document.getElementById('progress-bar');
+      const title = document.getElementById('loading-title');
+      const sub = document.getElementById('loading-subtitle');
+
+      setTimeout(() => {
+        progress.style.width = '20%';
+        document.getElementById('log-1').classList.remove('hidden');
+        document.getElementById('log-1').classList.add('fade-in');
+      }, 500);
+
+      setTimeout(() => {
+        progress.style.width = '45%';
+        title.innerText = "Extrayendo información...";
+        sub.innerText = "Procesando JSON desde la API oficial";
+        document.getElementById('log-2').classList.remove('hidden');
+        document.getElementById('log-2').classList.add('fade-in');
+      }, 2000);
+
+      setTimeout(() => {
+        progress.style.width = '70%';
+        title.innerText = "Construyendo la Web...";
+        sub.innerText = "Estructurando el diseño con Tailwind y React";
+        document.getElementById('log-3').classList.remove('hidden');
+        document.getElementById('log-3').classList.add('fade-in');
+      }, 3500);
+
+      setTimeout(() => {
+        progress.style.width = '90%';
+        title.innerText = "Entrenando al Cerebro Clínico...";
+        sub.innerText = "Configurando el asistente de Triage y Agenda";
+        document.getElementById('log-4').classList.remove('hidden');
+        document.getElementById('log-4').classList.add('fade-in');
+      }, 5000);
+
+      setTimeout(() => {
+        progress.style.width = '100%';
+        document.getElementById('log-5').classList.remove('hidden');
+        document.getElementById('log-5').classList.add('fade-in');
+        setTimeout(showResult, 1000);
+      }, 6500);
+    }
+
+    function showResult() {
+      document.getElementById('step-2').classList.add('hidden');
+      document.getElementById('step-2').classList.remove('flex');
+      document.getElementById('step-3').classList.remove('hidden');
+
+      setTimeout(() => {
+        const userMsg = document.getElementById('user-msg-1');
+        userMsg.classList.remove('hidden');
+        void userMsg.offsetWidth;
+        userMsg.classList.remove('opacity-0');
+
+        setTimeout(() => {
+          const aiMsg = document.getElementById('ai-msg-1');
+          aiMsg.classList.remove('hidden');
+          void aiMsg.offsetWidth;
+          aiMsg.classList.remove('opacity-0');
+        }, 1500);
+      }, 1000);
+    }
+
+    function resetDemo() {
+      document.getElementById('step-3').classList.add('hidden');
+      document.getElementById('step-1').classList.remove('hidden');
+
+      document.getElementById('progress-bar').style.width = '0%';
+      document.getElementById('loading-title').innerText = "Analizando tu perfil...";
+      document.getElementById('loading-subtitle').innerText = "Conectando de forma segura con Meta";
+
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById('log-' + i).classList.add('hidden');
+        document.getElementById('log-' + i).classList.remove('fade-in');
+      }
+
+      document.getElementById('user-msg-1').classList.add('hidden', 'opacity-0');
+      document.getElementById('ai-msg-1').classList.add('hidden', 'opacity-0');
+    }
+  </script>
+</body>
+</html>
